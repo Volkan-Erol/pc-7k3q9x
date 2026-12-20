@@ -67,6 +67,7 @@ img{background:#fff}
 </div></header>
 
 <main class="wrap" style="padding-top:46px">
+<form class="hs" id="hsf" role="search" action="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" enterkeyhint="search" placeholder="Ürün, marka veya market…" autocomplete="off" aria-label="Ürün, marka veya market ara"><button type="button" class="x" id="hqx" hidden aria-label="Aramayı temizle">×</button><button type="submit" class="ara" id="hqara">Ara</button></form>
 <div id="mhead"><div class="chn" id="chn" hidden></div><p class="chnote" id="chnNote"></p></div>
 <section class="view on" id="v-home">
 <style>
@@ -169,7 +170,6 @@ img{background:#fff}
 .kat-dots i.on{width:24px;background:var(--p)}
 @media (min-width:641px){.kat-sl{grid-auto-columns:30%}}
 </style>
-<label class="hs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Ürün, marka veya market ara…" autocomplete="off" aria-label="Ürün, marka veya market ara"><button class="x" id="hqx" hidden aria-label="Aramayı temizle">×</button></label>
 <div class="need" id="need"></div>
 <div id="fbar"></div>
 <div id="homeTop">
@@ -472,7 +472,7 @@ function hero(){SL=slides();$('hero').innerHTML=SL.map(s=>`<button class="sl" da
 function header(){const m=MKS[st.m];$('mkt').innerHTML=`<b style="background:${m.renk};color:${m.yazi}">${st.m==='tum'?'★':m.ad}</b>${m.ad} ▾`;
  $('chn').innerHTML=m.kanal?['magaza','kapida','ekstra'].map(k=>`<button class="${st.ch===k?'on':''}" data-ch="${k}">${KN[k]}</button>`).join(''):st.m==='tum'?[['tum','Tüm kanallar'],['magaza','Sadece mağaza']].map(([k,l])=>`<button class="${st.ch2===k?'on':''}" data-ch2="${k}">${l}</button>`).join(''):'';
  $('chn').hidden=!m.kanal&&st.m!=='tum';
- $('chnNote').textContent=st.m==='tum'?'Tüm marketler bir arada. Her kartta market ve geçerli kanal yazar; şartlı fiyatlar ayrıca belirtilir.':m.kanal?(st.ch==='magaza'?'Yalnızca afiş görselinde mağaza için gösterilen fiyatlar.':`Bu fiyatlar yalnızca A101 ${KN[st.ch]} için geçerli, mağazada farklı olabilir.`):st.m==='sok'?'ŞOK: bülten fiyatları mağazada geçerli; yalnızca sitede görülenlerde "mağazada ⚠" yazar.':'Her kartta geçerli kanal ve koşul yazar.'}
+ $('chnNote').textContent=st.m==='tum'?'Tüm marketler · şart her kartta yazar':m.kanal?(st.ch==='magaza'?'Yalnızca afiş görselinde mağaza için gösterilen fiyatlar.':`Bu fiyatlar yalnızca A101 ${KN[st.ch]} için geçerli, mağazada farklı olabilir.`):st.m==='sok'?'ŞOK: bülten fiyatları mağazada geçerli; yalnızca sitede görülenlerde "mağazada ⚠" yazar.':'Her kartta geçerli kanal ve koşul yazar.'}
 function raflar(act,d){const now=act.filter(c=>onDay(c,d));
  const kal=c=>c.bit?Math.round((pd(c.bit)-d)/864e5):99;
  const zt=c=>{const L=kal(c);return L<=0?'Bugün son gün':L===1?'Yarın son gün':L<99?L+' gün kaldı':''};
@@ -485,11 +485,11 @@ function raflar(act,d){const now=act.filter(c=>onDay(c,d));
  $('raflar').innerHTML=h}
 function home(){header();const d=pd(st.day);const act=mine().filter(c=>onDay(c,d)||(c.bas&&c.bas>key(d)&&c.yeni_bas));
  const M=MKS[st.m];
- $('sumDay').textContent=(st.day===key(today)?'Bugün · ':'')+fmt(d)+' '+GN[d.getDay()]+' · '+M.ad+(M.kanal?' '+KN[st.ch]:st.m==='tum'&&st.ch2==='magaza'?' · sadece mağaza':'');
- const _bs=act.filter(c=>!(c.bas&&c.bas>key(d))).length,_yk=act.length-_bs;$('sumTxt').innerHTML=`${_bs} kampanya geçerli${_yk?` · <em>${_yk} yakında başlıyor</em>`:''}`;{const k=document.getElementById('ktn');if(k)k.textContent=_bs+' kampanya'}
+ $('sumDay').textContent=st.day===key(today)?'Bugün':fmt(d);
+ const _bs=act.filter(c=>!(c.bas&&c.bas>key(d))).length,_yk=act.length-_bs;$('sumTxt').innerHTML=`${_bs} geçerli${_yk?` · <em>${_yk} yakında</em>`:''}`;{const k=document.getElementById('ktn');if(k)k.textContent=_bs+' kampanya'}
  $('need').innerHTML=NEED.map(([k,l,ic,f])=>[k,l,ic,act.filter(f).length]).filter(x=>x[3]).map(([k,l,ic,n])=>`<button class="nd${st.need===k?' on':''}" data-need="${k}"><i>${ic}</i>${l}<small>${n} ürün</small></button>`).join('');
  const filt=!!(st.need||st.hq.trim());
- $('hqx').hidden=!st.hq;
+ $('hqx').hidden=!$('hq').value;
  $('homeTop').hidden=filt;
  $('fbar').innerHTML=filt?`<div class="fbar"><span>${st.need?esc(NEED.find(x=>x[0]===st.need)[1]):''}${st.need&&st.hq?' · ':''}${st.hq?'“'+esc(st.hq)+'”':''} · ${esc(M.ad)}</span><button data-clear="1">Temizle ×</button></div>`:'';
  $('tabs').innerHTML=[...Array(7)].map((_,i)=>{const x=new Date(start);x.setDate(start.getDate()+i);const k=key(x);const n=mine().filter(c=>onDay(c,x)==='ok').length;
@@ -570,7 +570,7 @@ $('vwp').addEventListener('scroll',()=>vwN(),{passive:true});
 document.addEventListener('keydown',e=>{if(!$('vw').classList.contains('on'))return;if(e.key==='ArrowRight')vwGo(1);else if(e.key==='ArrowLeft')vwGo(-1);else if(e.key==='Escape'){$('vw').classList.remove('on');document.body.style.overflow=''}});
 const RV={home,cal,list,more,cmp,br};
 const cur=()=>document.querySelector('.view.on')?.id.slice(2)||'home';
-function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('mycard').hidden=v==='cmp';$('mhead').hidden=v==='cmp'||v==='list'||v==='br';$('mycard').hidden=v==='cmp'||v==='br';RV[v]();scrollTo(0,0)}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('mycard').hidden=v==='cmp';$('mhead').hidden=v==='cmp'||v==='list'||v==='br';$('hsf').hidden=v!=='home';$('mycard').hidden=v==='cmp'||v==='br';RV[v]();scrollTo(0,0)}
 const parca=t=>{const o=[];let d=0,c='',q=0;for(let i=0;i<t.length;i++){const h=t[i],n=t[i+1]||'';if(h==='(')d++;else if(h===')'&&d>0)d--;else if(h==='"')q^=1;else if(h==="'"&&!q&&(i===0||/[\s:(]/.test(t[i-1]))&&/[A-Za-zÇĞİÖŞÜçğıöşü*]/.test(n))q=2;else if(h==="'"&&q===2&&(!n||/[\s.,;)]/.test(n)))q=0;else if(h==='“')q=1;else if(h==='”')q=0;
  if(d===0&&!q&&((h===';'&&n===' ')||(h==='|'&&t[i-1]===' '&&n===' ')||(/[.!?…]/.test(h)&&n===' '&&/[A-Za-zÇĞİÖŞÜçğıöşü'"“0-9]/.test(t[i+2]||'')&&!/\d/.test(t[i-1]||'')&&!/\bs$|\bvb$|\bvs$/.test(c)))){if(h!=='|'&&h!==';')c+=h;o.push(c);c='';i++;continue}c+=h}o.push(c);return o.map(x=>x.trim().replace(/^\|\s*/,'').replace(/[;]+$/,'').replace(/\.$/,'')).map(temizle).filter(x=>x.length>1&&!ICX.test(x))};
 const IC=/⚠|doğrulan|varsayım|\(hesap|eski\s*=|yeni\s*=|kontrol edildi|büyütülerek|hakem|denetçi|kaynakta|uygulamada|robot|kartsız fiyat, üstü çizili|cg /i;
@@ -626,7 +626,9 @@ document.addEventListener('click',e=>{
  else if(t.id==='bell'){$('ib').innerHTML='<h3 style="margin:0 0 8px;font-size:18px">Bildirimler</h3><p style="font-size:17px;margin:0">Listendeki bir kampanya bitmeden önce ya da yeni broşür çıkınca burada haber vereceğiz. Son kontrol: '+KTS+'.</p><button class="btn p" data-close style="width:100%;margin-top:14px;min-height:56px;font-size:18px">Tamam</button>';$('info').classList.add('on')}
 });
 $('srt').addEventListener('change',e=>{st.sort=e.target.value;st.userSort=true;home()});
-$('hq').addEventListener('input',e=>{st.hq=e.target.value;st.showAll=false;clearTimeout(st.qt);st.qt=setTimeout(home,180)});
+$('hq').addEventListener('input',e=>{const v=e.target.value;$('hqx').hidden=!v;if(!v.trim()&&st.hq){st.hq='';st.showAll=false;home()}});
+$('hsf').addEventListener('submit',e=>{e.preventDefault();const v=$('hq').value;st.hq=v;st.showAll=false;home();$('hq').blur();
+ requestAnimationFrame(()=>{const t=v.trim()?$('fbar'):document.querySelector('.kat-blok');if(!t)return;const y=t.getBoundingClientRect().top+scrollY-$('hsf').offsetHeight-16;scrollTo({top:Math.max(0,y),behavior:'smooth'})})});
 $('cq').addEventListener('input',e=>{st.q=e.target.value;cmp()});
 $('cst').addEventListener('change',e=>{st.onlyStore=e.target.checked;cmp()});
 $('hero').addEventListener('scroll',()=>{const h=$('hero');const i=Math.round(h.scrollLeft/(h.firstElementChild?.offsetWidth+12||1));if(i!==st.hi){st.hi=i;$('hdots').innerHTML=SL.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}},{passive:true});
@@ -832,7 +834,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 })();
 </script>
 <style>/* raflar + yapışkan arama (20.12) */
-#v-home .hs{position:sticky;top:8px;z-index:22;box-shadow:0 6px 18px rgba(14,26,36,.12);height:56px}
+#hsf{position:sticky;top:8px;z-index:22;box-shadow:0 6px 18px rgba(14,26,36,.12);height:56px}
 .need .nd{width:84px;font-size:13.5px}
 .need .nd i{width:68px;height:68px;border-radius:50%;font-size:30px;box-shadow:0 3px 10px rgba(14,26,36,.08)}
 .need .nd small{font-size:12px}
@@ -889,6 +891,16 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 .rc-z.acil{background:#c2361a!important}
 .bsl{color:#8a5200;font-weight:800}
 </style>
-<style>.lb.eg{background:#157a47!important}.pc .tl .t.ok,.pc .tl .t.ok span{color:#17703f}</style>
+<style>.lb.eg{background:#157a47!important}.pc .tl .t.ok,.pc .tl .t.ok span{color:#17703f}/* tek satır + arama */
+#hsf{padding:0 6px 0 14px !important;margin:0 0 8px}#hsf[hidden]{display:none}
+.hs .ara{background:var(--p) !important;color:#fff !important;font-weight:800 !important;font-size:16px !important;border-radius:12px !important;min-height:44px !important;padding:0 18px !important;flex:none}
+.hs input::-webkit-search-cancel-button{display:none}
+.chnote{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis}
+.mycard{display:flex!important;align-items:center !important;gap:8px !important;padding:10px 10px 10px 14px}
+.mycard small{grid:none !important;flex:none !important;font-size:14px !important;font-weight:800 !important;color:var(--pd)}
+.mycard b{flex:1 !important;min-width:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;font-size:16px}
+.mycard .go{grid-row:auto !important;grid-column:auto !important;flex:none !important;padding:10px 12px}
+@media (max-width:400px){html.yz-cb .mycard small{display:none!important}html.yz-cb .logo{font-size:0!important;gap:0!important}html.yz-cb .logo i{margin:0!important}}
+</style>
 </body>
 </html>
