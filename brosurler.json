@@ -27,14 +27,15 @@
    "ad": "Geçen Senenin Aralık Fiyatları (150 üründe)",
    "bas": "2026-12-01",
    "bit": "2026-12-31",
-   "tarih_metni": "Kampanya 01 - 31 Aralık 2026 tarihleri arasında geçerlidir ⚠ kapakta \"Hoş Geldin 2025\" yazıyor (dipnot 2026 diyor)",
+   "tarih_metni": "1–31 Aralık 2026",
    "kaynak": "https://kurumsal.sokmarket.com.tr/uploads/pdf/mxft5730-gecenseneninaralikfiyatlari.pdf",
    "sayfalar": [
     "br/sok/sok-gecen-senenin-aralik-fiyatlari/01.jpg",
     "br/sok/sok-gecen-senenin-aralik-fiyatlari/02.jpg",
     "br/sok/sok-gecen-senenin-aralik-fiyatlari/03.jpg",
     "br/sok/sok-gecen-senenin-aralik-fiyatlari/04.jpg"
-   ]
+   ],
+   "tarih_notu": "Kampanya 01 - 31 Aralık 2026 tarihleri arasında geçerlidir ⚠ kapakta \"Hoş Geldin 2025\" yazıyor (dipnot 2026 diyor)"
   },
   {
    "id": "a101-haftanin-yildizlari-19ara",
@@ -42,14 +43,15 @@
    "ad": "Haftanın Yıldızları",
    "bas": "2026-12-19",
    "bit": "2026-12-25",
-   "tarih_metni": "19-25 Aralık* Cumartesi-Cuma (afişte yıl yazmıyor)",
+   "tarih_metni": "19–25 Aralık",
    "kaynak": "https://www.a101.com.tr/afisler-haftanin-yildizlari",
    "sayfalar": [
     "br/a101/a101-haftanin-yildizlari-19ara/01.jpg",
     "br/a101/a101-haftanin-yildizlari-19ara/02.jpg",
     "br/a101/a101-haftanin-yildizlari-19ara/03.jpg",
     "br/a101/a101-haftanin-yildizlari-19ara/04.jpg"
-   ]
+   ],
+   "tarih_notu": "19-25 Aralık* Cumartesi-Cuma (afişte yıl yazmıyor)"
   },
   {
    "id": "a101-10tl-ve-uzeri-19ara",
@@ -57,11 +59,12 @@
    "ad": "10 TL ve Üzeri Alışverişlerinizde",
    "bas": "2026-12-19",
    "bit": "2026-12-25",
-   "tarih_metni": "19-25 Aralık* Cumartesi-Cuma (afişte yıl yazmıyor)",
+   "tarih_metni": "19–25 Aralık",
    "kaynak": "https://www.a101.com.tr/afisler-10tl-ve-uzeri-alisverislerinizde",
    "sayfalar": [
     "br/a101/a101-10tl-ve-uzeri-19ara/01.jpg"
-   ]
+   ],
+   "tarih_notu": "19-25 Aralık* Cumartesi-Cuma (afişte yıl yazmıyor)"
   },
   {
    "id": "a101-aldin-aldin-17ara",
@@ -69,7 +72,7 @@
    "ad": "Aldın Aldın – Bu Hafta",
    "bas": "2026-12-17",
    "bit": "2026-12-23",
-   "tarih_metni": "Kapak: 17-23 Aralık* tarihleri arasında; iç sayfalar: 17 Aralık* Perşembe; s.14: 17-31 Aralık* tarihleri arasında (yıl yazmıyor)",
+   "tarih_metni": "17–23 Aralık",
    "kaynak": "https://www.a101.com.tr/aldin-aldin-bu-hafta-brosuru",
    "sayfalar": [
     "br/a101/a101-aldin-aldin-17ara/01.jpg",
@@ -87,7 +90,8 @@
     "br/a101/a101-aldin-aldin-17ara/13.jpg",
     "br/a101/a101-aldin-aldin-17ara/14.jpg",
     "br/a101/a101-aldin-aldin-17ara/15.jpg"
-   ]
+   ],
+   "tarih_notu": "Kapak: 17-23 Aralık* tarihleri arasında; iç sayfalar: 17 Aralık* Perşembe; s.14: 17-31 Aralık* tarihleri arasında (yıl yazmıyor)"
   },
   {
    "id": "a101-aldin-aldin-24ara",
@@ -95,7 +99,7 @@
    "ad": "Aldın Aldın – Gelecek Hafta",
    "bas": "2026-12-24",
    "bit": null,
-   "tarih_metni": "24 Aralık* Perşembe; dipnot: \"Bu fiyatlar 24 Aralık tarihinden itibaren geçerlidir\" (bitiş yok) ⚠ 15 sayfadan 11i alındı",
+   "tarih_metni": "24 Aralık'tan itibaren",
    "kaynak": "https://www.a101.com.tr/aldin-aldin-gelecek-hafta-brosuru",
    "sayfalar": [
     "br/a101/a101-aldin-aldin-24ara/01.jpg",
@@ -109,7 +113,8 @@
     "br/a101/a101-aldin-aldin-24ara/09.jpg",
     "br/a101/a101-aldin-aldin-24ara/10.jpg",
     "br/a101/a101-aldin-aldin-24ara/11.jpg"
-   ]
+   ],
+   "tarih_notu": "24 Aralık* Perşembe; dipnot: \"Bu fiyatlar 24 Aralık tarihinden itibaren geçerlidir\" (bitiş yok) ⚠ 15 sayfadan 11i alındı"
   }
  ]
 }

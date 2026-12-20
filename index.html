@@ -189,10 +189,6 @@ img{background:#fff}
 <div class="sort"><span id="cnt"></span><label>Sırala <select id="srt"><option value="avantaj">En avantajlı (birim fiyat)</option><option value="bit">Bitişi en yakın</option><option value="yuzde">En yüksek indirim</option><option value="kazanc">En çok tasarruf</option><option value="adet">Adet başı en ucuz</option></select></label></div>
 <div id="grid"></div>
 
-<div id="bults"><div class="hd"><h2>ŞOK bültenleri</h2></div>
-<a class="bl" href="https://kurumsal.sokmarket.com.tr/uploads/pdf/mxocqbfp-16aral_k-5ocak.pdf" target="_blank" rel="noopener"><span class="cv">Haftanın<br>Fırsatları</span><div><h4>Haftanın Fırsatları</h4><p>16 Aralık 2026 – 5 Ocak 2027 · 9 sayfa · ŞOK kurumsal sitesi</p></div><span>›</span></a>
-<a class="bl" href="https://kurumsal.sokmarket.com.tr/uploads/pdf/mxft5730-gecenseneninaralikfiyatlari.pdf" target="_blank" rel="noopener"><span class="cv" style="background:linear-gradient(160deg,var(--p),#3aa0ad)">Aralık<br>fiyatları</span><div><h4>Geçen senenin Aralık fiyatları</h4><p>1 – 31 Aralık 2026 · 150 ürün · ŞOK kurumsal sitesi</p></div><span>›</span></a>
-</div>
 <p class="foot" id="foot"></p>
 </section>
 
@@ -391,7 +387,7 @@ const KC={Çamaşır:'#0f5e6b',Bulaşık:'#2f6fd0',Yüzey:'#ff5a3c',Sabun:'#b04a
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],GK=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
 const ETK={bedava:['🎁 1+1 BEDAVA','🎁 1 ALANA 1 BEDAVA','g'],kart2al1:['🎁 KARTLA 2 AL 1 ÖDE','💳 KART İLE 2 AL 1 ÖDE','g'],ikinci:['🎁 2. ÜRÜN İNDİRİMLİ','🎁 2. ÜRÜN İNDİRİMLİ','g'],sart10:['🛒 10 TL SEPET','🛒 10 TL VE ÜZERİ SEPETTE','s'],sart50:['🛒 50 TL SEPET','🛒 50 TL VE ÜZERİ SEPETTE','s'],sart100:['🛒 100 TL SEPET','🛒 100 TL VE ÜZERİ SEPETTE','s'],secal:['🛒 50 TL + MONEY','🛒 50 TL SEPET + MONEY ÜYELİĞİ','s'],kart:['💳 KART İLE','💳 MARKET KARTI İLE','u'],money:['💳 MONEY İLE','💳 MONEY ÜYELİĞİ İLE','u'],winpara:['💳 WIN PARA','💳 WIN PARA (PUAN, İNDİRİM DEĞİL)','u'],indirim:['✓ ŞARTSIZ','✓ ŞARTSIZ İNDİRİM','n'],aralik:['✓ ŞARTSIZ','✓ ŞARTSIZ · ARALIK FİYATI','n'],aktuel:['✓ AKTÜEL','✓ AKTÜEL ÜRÜN · ŞARTSIZ','n'],diger:['⚠ ŞARTA BAKIN','⚠ ŞARTA BAKIN','w']};
-const etk=(c,uzun)=>{const e=isPuan(c)?['💳 '+(c.puan||'PUAN'),'💳 '+(c.puan||'PUAN')+' (puan, indirim değil)','u']:(ETK[c.tip]||['⚠ ŞARTA BAKIN','⚠ ŞARTA BAKIN','w']);return `<span class="lb e${e[2]}">${esc(uzun?e[1]:e[0])}</span>`};
+const etk=(c,uzun)=>{const e=/koli/i.test(c.h||'')?['📦 KOLİ İLE SATILIR','📦 YALNIZ KOLİ İLE SATILIR','w']:isPuan(c)?['💳 '+(c.puan||'PUAN'),'💳 '+(c.puan||'PUAN')+' (puan, indirim değil)','u']:(ETK[c.tip]||['⚠ ŞARTA BAKIN','⚠ ŞARTA BAKIN','w']);return `<span class="lb e${e[2]}">${esc(uzun?e[1]:e[0])}</span>`};
 const TIP={bedava:'1 ALANA 1 BEDAVA',sart50:'50 TL+ ŞARTLI',sart10:'10 TL SEPETTE',sart100:'100 TL+ ŞARTLI',indirim:'İNDİRİM',aralik:'ARALIK FİYATI',winpara:'WIN PARA',puan:'ARTI PARA',aktuel:'AKTÜEL',kart:'KART İLE',kart2al1:'KART İLE 2 AL 1 ÖDE',money:'MONEY İLE',secal:'50 TL + MONEY',ikinci:'2. ÜRÜN İNDİRİMLİ',diger:'KAMPANYA'};
 const TWO=t=>t==='bedava'||t==='kart2al1'||t==='ikinci';
 const SARTSIZ=t=>t==='indirim'||t==='aralik'||t==='aktuel';
@@ -431,7 +427,7 @@ const st={hq:'',need:'',showAll:false,ch2:'tum',m:(pref.m&&MKS[pref.m])?pref.m:'
 const savePref=()=>{try{localStorage.setItem('ft_pref',JSON.stringify({m:st.m,ch:st.ch}))}catch(e){}};
 const mine=()=>st.m==='tum'?D.filter(c=>st.ch2==='tum'||inStore(c)):D.filter(c=>c.m===st.m&&(!MK[st.m].kanal||c.kanal.includes(st.ch)));
 const lc=x=>String(x||'').toLocaleLowerCase('tr');const fold=x=>lc(x).replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/â/g,'a').replace(/î/g,'i');
-const qOK=c=>{const q=fold(st.hq).trim();if(!q)return true;const t=fold(c.ad+' '+c.h+' '+c.g+' '+(c.cg||'')+' '+MK[c.m].ad+' '+TIP[c.tip]+' '+(ETK[c.tip]?ETK[c.tip][1]:''));return q.split(/\s+/).every(w=>t.includes(w))};
+const qOK=c=>{const q=fold(st.hq).trim();if(!q)return true;const t=fold(c.ad+' '+c.h+' '+c.g+' '+(c.cg||'')+' '+MK[c.m].ad+' '+TIP[c.tip]+' '+(ETK[c.tip]?ETK[c.tip][1]:''));return q.split(/\s+/).every(w=>{const mm=Object.keys(MK).find(m=>fold(MK[m].ad)===w);return mm?c.m===mm:t.includes(w)})};
 const needOK=c=>{if(!st.need)return true;const n=NEED.find(x=>x[0]===st.need);return n?n[3](c):true};
 function onDay(c,d){const k=key(d);
  if(c.bas&&c.bit)return k>=c.bas&&k<=c.bit?'ok':null;
@@ -454,7 +450,7 @@ function card(c,d){const on=fav.has(c.id),[ti,tc]=trm(c);
  <div class="ph">${pic(c)}${etk(c)}<span class="tr" style="color:${tc}" title="Tarih güveni">${ti}</span></div>
  <div class="pb"><div class="pm">${st.m==='tum'?mb(c.m):''}${c._best?'<span class="best">En avantajlı</span>':''}</div>
  <div class="pn" title="${esc(c.ad)}">${esc(c.ad)}</div>
- <div class="ps">${esc(c.h)}</div>
+ <div class="ps">${esc(hT(c))}</div>
  <div class="pt">${priceBox(c)}</div>
  <div class="up">${birim(c)?`<b>${TWO(c.tip)?'adet başı ':''}${birim(c)}</b>`:'<span>birim fiyat yok</span>'}${kn}${SARTSIZ(c.tip)?'':'<br>'+cond(c)}</div>
  ${time(c,d)}</div>
@@ -480,7 +476,7 @@ function header(){const m=MKS[st.m];$('mkt').innerHTML=`<b style="background:${m
 function raflar(act,d){const now=act.filter(c=>onDay(c,d));
  const kal=c=>c.bit?Math.round((pd(c.bit)-d)/864e5):99;
  const zt=c=>{const L=kal(c);return L<=0?'Bugün son gün':L===1?'Yarın son gün':L<99?L+' gün kaldı':''};
- const rc=c=>{const on=fav.has(c.id);return `<div class="rc"><button class="rc-ac" data-open="${esc(c.id)}"><div class="rc-ph">${pic(c)}${etk(c)}</div><div class="rc-tx">${st.m==='tum'?mb(c.m):''}<div class="rc-ad">${esc(c.ad)}</div><div class="rc-h">${esc(c.h)}</div><div class="rc-fy">${c.eski&&!TWO(c.tip)?`<s>${tl(c.eski)}</s>`:''}<b>${tl(adet(c))}</b>${TWO(c.tip)?'<small>2 alınca adet fiyatı</small>':''}</div>${zt(c)?`<div class="rc-z${kal(c)<=1?' acil':''}">${zt(c)}</div>`:''}</div></button><button class="rc-ek${on?' on':''}" data-fav="${esc(c.id)}">${on?'✓ Listede':'+ Listeye ekle'}</button></div>`};
+ const rc=c=>{const on=fav.has(c.id);return `<div class="rc"><button class="rc-ac" data-open="${esc(c.id)}"><div class="rc-ph">${pic(c)}${etk(c)}</div><div class="rc-tx">${st.m==='tum'?mb(c.m):''}<div class="rc-ad">${esc(c.ad)}</div><div class="rc-h">${esc(hT(c))}</div><div class="rc-fy">${c.eski&&!TWO(c.tip)?`<s>${tl(c.eski)}</s>`:''}<b>${tl(adet(c))}</b>${TWO(c.tip)?'<small>2 alınca adet fiyatı</small>':''}</div>${zt(c)?`<div class="rc-z${kal(c)<=1?' acil':''}">${zt(c)}</div>`:''}</div></button><button class="rc-ek${on?' on':''}" data-fav="${esc(c.id)}">${on?'✓ Listede':'+ Listeye ekle'}</button></div>`};
  const raf=(baslik,ikon,l,mk)=>l.length?`<div class="raf"><div class="raf-bas"><h3><span>${ikon}</span>${baslik}</h3>${mk?`<button data-mk="${mk}">Tümünü gör ›</button>`:''}</div><div class="raf-sl">${l.map(rc).join('')}</div></div>`:'';
  let h='';
  const son=now.filter(c=>c.bit&&kal(c)>=0&&kal(c)<=2).sort((a,b)=>kal(a)-kal(b)||pct(b)-pct(a)).slice(0,12);
@@ -522,7 +518,6 @@ function home(){header();const d=pd(st.day);const act=mine().filter(c=>onDay(c,d
   l.sort(S[srt]);const lim=st.showAll?l.length:10;
   $('grid').innerHTML=`<div class="grid">${l.slice(0,lim).map(c=>card(c,d)).join('')}</div>`+(l.length>lim?`<button class="more" data-showall="1">Tümünü göster (${l.length})</button>`:'');
  }
- $('bults').hidden=!(st.m==='sok'||st.m==='tum')||filt;
  $('foot').textContent='Bilgiler marketlerin kendi sitelerinden · son güncelleme '+KTS;
  if(!filt)hero();badge()}
 function badge(){const n=fav.size;$('navN').hidden=!n;$('navN').textContent=n}
@@ -537,7 +532,7 @@ function cal(){header();if(!st.mon){st.mon=new Date(start.getFullYear(),start.ge
  $('cl').innerHTML=l.length?`<div class="grid">${l.map(c=>card(c,d)).join('')}</div>`:'<div class="empty">Bu gün için resmî kaynakta tarihi yazan kampanya yok.</div>';badge()}
 function list(){const l=D.filter(c=>fav.has(c.id));const s=l.reduce((a,c)=>a+save(c),0),t=l.reduce((a,c)=>a+(c.yeni||0),0);
  if(!l.length){$('ls').innerHTML='<div class="empty">Listen boş.<br>Ürün kartlarındaki + düğmesiyle ekleyebilirsin.<br><button data-v="home">Fırsatlara dön</button></div>';badge();return}
- $('ls').innerHTML=`<div class="sum"><div><b>${l.length}</b><span>ürün</span></div><div><b>${tl(t)}</b><span>ödenecek</span></div><div><b>${tl(s)}</b><span>tasarruf</span></div></div>`+Object.keys(MK).map(m=>{const a=l.filter(c=>c.m===m);if(!a.length)return'';return`<div class="gr">${mb(m)} ${a.length} ürün</div>`+a.map(c=>`<div class="li" data-open="${esc(c.id)}">${pic(c)}<div><h4>${esc(c.ad)} ${esc(c.h)}</h4><p>${c.yeni==null?esc(c.puan):c.tip==='bedava'?'1+1 · 2 adet '+tl(c.yeni):tl(c.yeni)} · ${cond(c)} · ${kanalTxt(c)}${c.bit?' · son gün '+fmt(pd(c.bit)):''}</p></div><button class="rm" data-fav="${esc(c.id)}" aria-label="Listeden çıkar">×</button></div>`).join('')}).join('')+'<p style="font-size:12px;color:var(--mut);margin:8px 2px">Şartlı fiyatlar (50/100 TL alışveriş, market kartı, Money) şart sağlanırsa geçerli. 1+1 tutarı 2 adet içindir. Puan (win Para / Artı Para) indirim değildir, tasarrufa eklenmedi. A101 Kapıda ve Ekstra fiyatları mağazada farklı olabilir.</p>';badge()}
+ $('ls').innerHTML=`<div class="sum"><div><b>${l.length}</b><span>ürün</span></div><div><b>${tl(t)}</b><span>ödenecek</span></div><div><b>${tl(s)}</b><span>tasarruf</span></div></div>`+Object.keys(MK).map(m=>{const a=l.filter(c=>c.m===m);if(!a.length)return'';return`<div class="gr">${mb(m)} ${a.length} ürün</div>`+a.map(c=>`<div class="li" data-open="${esc(c.id)}">${pic(c)}<div><h4>${esc(c.ad)} ${esc(hT(c))}</h4><p>${c.yeni==null?esc(c.puan):c.tip==='bedava'?'1+1 · 2 adet '+tl(c.yeni):tl(c.yeni)} · ${cond(c)} · ${kanalTxt(c)}${c.bit?' · son gün '+fmt(pd(c.bit)):''}</p></div><button class="rm" data-fav="${esc(c.id)}" aria-label="Listeden çıkar">×</button></div>`).join('')}).join('')+'<p style="font-size:12px;color:var(--mut);margin:8px 2px">Şartlı fiyatlar (50/100 TL alışveriş, market kartı, Money) şart sağlanırsa geçerli. 1+1 tutarı 2 adet içindir. Puan (win Para / Artı Para) indirim değildir, tasarrufa eklenmedi. A101 Kapıda ve Ekstra fiyatları mağazada farklı olabilir.</p>';badge()}
 function more(){header();badge();$('kts').textContent=KTS}
 const CG=[...new Set(D.filter(c=>c.cg&&unit(c)).map(c=>c.cg))].map(g=>[g,new Set(D.filter(c=>c.cg===g&&unit(c)).map(c=>c.m)).size,D.filter(c=>c.cg===g&&unit(c)).length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
 function cmp(){badge();
@@ -550,15 +545,15 @@ function cmp(){badge();
  const groups={};l.forEach(c=>{const u=unit(c);const k=c.cg+'|'+u.k;(groups[k]=groups[k]||[]).push(c)});
  const keys=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
  if(!keys.length){$('cres').innerHTML='<div class="empty">Eşleşen kampanyalı ürün yok.</div>';return}
- $('cres').innerHTML=keys.map(k=>{const a=groups[k].sort((x,y)=>unit(x).v-unit(y).v);const [g,u]=k.split('|');const best=unit(a[0]).v;const free=a.find(x=>x.tip==='indirim'||x.tip==='aralik'||x.tip==='aktuel');const store=a.find(inStore);
+ $('cres').innerHTML=keys.map(k=>{const nsx=x=>x.bas&&x.bas>key(today)?1:0;const a=groups[k].sort((x,y)=>nsx(x)-nsx(y)||unit(x).v-unit(y).v);const [g,u]=k.split('|');const best=unit(a[0]).v;const free=a.find(x=>x.tip==='indirim'||x.tip==='aralik'||x.tip==='aktuel');const store=a.find(inStore);
   const mks=new Set(a.map(x=>x.m));
   return `<div class="cmpg"><h3>${esc(g)} <small>${bk(g,u)} başı · ${a.length} ürün${mks.size>1?' · '+[...mks].map(m=>MK[m].ad).join(', '):''}</small></h3>`+a.map((x,i)=>{const v=unit(x).v,d=Math.round((v/best-1)*100);
-   const tags=[i===0?'<em>En ucuz</em>':'',x===free&&i!==0?'<em>Şartsız en ucuz</em>':'',x===store&&i!==0?'<em class="s">Mağazada en ucuz</em>':''].join('');
-   return `<button class="cr" data-open="${esc(x.id)}">${pic(x)}<span class="n">${mb(x.m)} ${esc(x.ad)}<small>${esc(x.h)} · ${tl(adet(x))} · ${cond(x)} · ${kanalTxt(x)}${x.karar==='supheli'?' · kesin değil ⚠':''}</small></span><span class="v"><b>${tl(bv(g,u,v))}/${bk(g,u)}</b>${i===0?'':`<i>+%${d}</i>`}${tags}</span></button>`}).join('')+'</div>'}).join('')+'<p class="cn" style="margin:8px 2px">Aynı tür içinde birim fiyata göre sıralandı. "Şartsız" = 50 TL / 10 TL / 2 adet şartı olmayan. Yıkama sayısı, yoğunluk ve konsantre olup olmama ürüne göre değişir ⚠. Puanlı ürünlerde raf fiyatı bilinmiyorsa karşılaştırmaya alınmadı.</p>'}
+   const tags=[i===0&&!nsx(x)?'<em>En ucuz</em>':'',x===free&&i!==0?'<em>Şartsız en ucuz</em>':'',x===store&&i!==0?'<em class="s">Mağazada en ucuz</em>':''].join('');
+   return `<button class="cr" data-open="${esc(x.id)}">${pic(x)}<span class="n">${mb(x.m)} ${esc(x.ad)}<small>${esc(hT(x))} · ${tl(adet(x))} · ${cond(x)} · ${kanalTxt(x)}${x.karar==='supheli'?' · kesin değil ⚠':''}${nsx(x)?' · <b class="bsl">⏳ başlangıç '+fmt(pd(x.bas))+'</b>':''}</small></span><span class="v"><b>${tl(bv(g,u,v))}/${bk(g,u)}</b>${i===0||nsx(x)?'':`<i>+%${d}</i>`}${tags}</span></button>`}).join('')+'</div>'}).join('')+'<p class="cn" style="margin:8px 2px">Aynı tür içinde birim fiyata göre sıralandı. "Şartsız" = 50 TL / 10 TL / 2 adet şartı olmayan. Yıkama sayısı, yoğunluk ve konsantre olup olmama ürüne göre değişir ⚠. Puanlı ürünlerde raf fiyatı bilinmiyorsa karşılaştırmaya alınmadı.</p>'}
 function compare(c){const u=unit(c);if(!u)return'';
- const l=D.filter(x=>x.cg===c.cg&&unit(x)&&unit(x).k===u.k).sort((a,b)=>unit(a).v-unit(b).v);
+ const nsx=x=>x.bas&&x.bas>key(today)?1:0;const l=D.filter(x=>x.cg===c.cg&&unit(x)&&unit(x).k===u.k).sort((a,b)=>nsx(a)-nsx(b)||unit(a).v-unit(b).v);
  if(l.length<2)return`<div class="cmp"><h4>Birim fiyat</h4><p class="cn">${birim(c)} · Bu türde karşılaştırılacak başka ürün yok.</p></div>`;
- return`<div class="cmp"><h4>${esc(c.cg)} · ${bu(c.cg,u.k,u.u)} başı · tüm marketler</h4>`+l.slice(0,8).map((x,i)=>`<button class="cr${x.id===c.id?' me':''}" data-open="${esc(x.id)}">${pic(x)}<span class="n">${mb(x.m)} ${esc(x.ad)}<small>${esc(x.h)} · ${cond(x)} · ${kanalTxt(x)}</small></span><span class="v"><b>${tl(bv(c.cg,u.k,unit(x).v))}/${bk(c.cg,u.k)}</b>${i===0?'<em>En ucuz</em>':`<i>+%${Math.round((unit(x).v/unit(l[0]).v-1)*100)}</i>`}</span></button>`).join('')+`<p class="cn">Tamamı için Karşılaştır sekmesine bak. Sadece fiyata göre ⚠.</p></div>`}
+ return`<div class="cmp"><h4>${esc(c.cg)} · ${bu(c.cg,u.k,u.u)} başı · tüm marketler</h4>`+l.slice(0,8).map((x,i)=>`<button class="cr${x.id===c.id?' me':''}" data-open="${esc(x.id)}">${pic(x)}<span class="n">${mb(x.m)} ${esc(x.ad)}<small>${esc(hT(x))} · ${cond(x)} · ${kanalTxt(x)}${nsx(x)?' · <b class="bsl">⏳ başlangıç '+fmt(pd(x.bas))+'</b>':''}</small></span><span class="v"><b>${tl(bv(c.cg,u.k,unit(x).v))}/${bk(c.cg,u.k)}</b>${i===0&&!nsx(x)?'<em>En ucuz</em>':nsx(x)?'':`<i>+%${Math.round((unit(x).v/unit(l[0]).v-1)*100)}</i>`}</span></button>`).join('')+`<p class="cn">Tamamı için Karşılaştır sekmesine bak. Sadece fiyata göre ⚠.</p></div>`}
 let BR=[];let brM='tum';let VW=null;
 fetch('brosurler.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{brosurler:[]}).then(j=>{BR=j.brosurler||[];if(cur()==='br')br()}).catch(()=>{});
 const brDate=b=>b.tarih_metni||(b.bas?fmt(pd(b.bas))+(b.bit?' – '+fmt(pd(b.bit)):''):'tarih belli değil');
@@ -576,18 +571,21 @@ document.addEventListener('keydown',e=>{if(!$('vw').classList.contains('on'))ret
 const RV={home,cal,list,more,cmp,br};
 const cur=()=>document.querySelector('.view.on')?.id.slice(2)||'home';
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('mycard').hidden=v==='cmp';$('mhead').hidden=v==='cmp'||v==='list'||v==='br';$('mycard').hidden=v==='cmp'||v==='br';RV[v]();scrollTo(0,0)}
-const parca=t=>{const o=[];let d=0,c='';for(let i=0;i<t.length;i++){const h=t[i],n=t[i+1]||'';if(h==='(')d++;else if(h===')'&&d>0)d--;
- if(d===0&&((h===';'&&n===' ')||(h==='|'&&t[i-1]===' '&&n===' ')||(/[.!?…]/.test(h)&&n===' '&&/[A-Za-zÇĞİÖŞÜçğıöşü'"“0-9]/.test(t[i+2]||'')&&!/\d/.test(t[i-1]||'')&&!/\bs$|\bvb$|\bvs$/.test(c)))){if(h!=='|'&&h!==';')c+=h;o.push(c);c='';i++;continue}c+=h}o.push(c);return o.map(x=>x.trim().replace(/^\|\s*/,'').replace(/[;]+$/,'').replace(/\.$/,'')).filter(x=>x.length>1&&!IC.test(x))};
+const parca=t=>{const o=[];let d=0,c='',q=0;for(let i=0;i<t.length;i++){const h=t[i],n=t[i+1]||'';if(h==='(')d++;else if(h===')'&&d>0)d--;else if(h==='"')q^=1;else if(h==='“')q=1;else if(h==='”')q=0;
+ if(d===0&&!q&&((h===';'&&n===' ')||(h==='|'&&t[i-1]===' '&&n===' ')||(/[.!?…]/.test(h)&&n===' '&&/[A-Za-zÇĞİÖŞÜçğıöşü'"“0-9]/.test(t[i+2]||'')&&!/\d/.test(t[i-1]||'')&&!/\bs$|\bvb$|\bvs$/.test(c)))){if(h!=='|'&&h!==';')c+=h;o.push(c);c='';i++;continue}c+=h}o.push(c);return o.map(x=>x.trim().replace(/^\|\s*/,'').replace(/[;]+$/,'').replace(/\.$/,'')).map(temizle).filter(x=>x.length>1&&!ICX.test(x))};
 const IC=/⚠|doğrulan|varsayım|\(hesap|eski\s*=|yeni\s*=|kontrol edildi|büyütülerek|hakem|denetçi|kaynakta|uygulamada|robot|kartsız fiyat, üstü çizili|cg /i;
+const temizle=x=>String(x).replace(/\s*\([^()]*(⚠|doğrulan|varsayım|hesap|hakem|denetçi|kaynakta|uygulamada|açık değil|yazmıyor|bilinmiyor)[^()]*\)/gi,'').replace(/\s*⚠\s*(doğrulanmadı|bilinmiyor)?/g,'').replace(/\s*\(sepete eklenmedi\)/g,'').replace(/;?\s*(eski|yeni)\s*=[^;)]*/g,'').replace(/\s*Kapıda\/Ekstra fiyatı\.?$/,'').replace(/\(\s*\)/g,'').replace(/\s+([.,;])/g,'$1').trim();
+const ICX=/^(eski|yeni)\s*=|hakem|denetçi|varsayım|kontrol edildi|büyütülerek|uygulamada|^cg |robot/i;
+const hT=c=>String(c.h||'').replace(/\s*⚠\s*/g,' ').replace(/\s*üretici beyanı/g,'').replace(/\s+\)/g,')').replace(/\s{2,}/g,' ').trim();
 const gT=c=>String(c.g||'').replace(/\s*\([^)]*(⚠|doğrulan|kıyas|varsayım|hesap)[^)]*\)/g,'').replace(/\s*⚠.*$/,'').trim();
 const madde=(t,b)=>{t=(t||'').replace(/\s*\(Kaynak metni aynen\.?\)\s*/g,' ').trim();if(!t)return'';const p=parca(t);if(!p.length)return'';return `<details class="mad"><summary>${b} <span>(${p.length})</span></summary><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`};
 function openSheet(id){const c=byId(id);if(!c)return;const on=fav.has(c.id);
  const tr=c.bas&&c.bit?`${fmt(pd(c.bas))} – ${fmt(pd(c.bit))}`:[c.bas&&pd(c.bas)>today?'Başlangıç: '+fmt(pd(c.bas)):'',c.bit?'Bitiş: '+fmt(pd(c.bit)):(c.tip==='aktuel'?'Stok bitene kadar':'Bitiş: belli değil')].filter(Boolean).join(' · ');
  const dk=/(mağaza|konum|bölge|lokasyon)[^.]{0,60}(değiş|farklı)/i.test((c.nt||'')+' '+(c.kosul||''));
  $('sb').innerHTML=`<div class="sbar"><button class="sbk" data-close aria-label="Geri">‹ Geri</button><div class="grab"></div><button class="sx" data-close aria-label="Kapat">✕ Kapat</button></div><div class="sh">${c.img?`<button class="bigi" data-zoom aria-label="Görseli büyüt">${pic(c)}${etk(c,1)}<span class="zm">Büyüt</span></button>`:''}
- <h3>${esc(c.ad)}</h3><div class="s2">${mb(c.m)} ${esc(c.h)} · ${esc(gT(c))}</div>
+ <h3>${esc(c.ad)}</h3><div class="s2">${mb(c.m)} ${esc(hT(c))} · ${esc(gT(c))}</div>
  <div class="pt" style="margin-top:10px">${priceBox(c)}</div>
- <dl class="kv"><div><dt>Şart</dt><dd><b>${esc(ETK[c.tip]?ETK[c.tip][1]:(isPuan(c)?(c.puan||'Puan')+' (puan, indirim değil)':'Şarta bakın ⚠'))}</b></dd></div><div><dt>Nerede</dt><dd>${kanalTxt(c)}${!inStore(c)?'<br>Mağazada: belli değil':''}</dd></div><div><dt>Tarih</dt><dd>${esc(tr)}</dd></div>${birim(c)?`<div><dt>Birim fiyat</dt><dd><b>${birim(c)}</b>${TWO(c.tip)?' (2 adet alınca)':''}</dd></div>`:''}${dk?'<div><dt>Dikkat</dt><dd>Fiyat mağazaya göre değişebilir</dd></div>':''}<div><dt>Durum</dt><dd>${c.karar==='kesin'?'Kontrol edildi ✓':'Kesin değil ⚠'}</dd></div></dl>
+ <dl class="kv"><div><dt>Şart</dt><dd><b>${esc(/koli/i.test(c.h||'')?'Yalnız koli ile satılır':ETK[c.tip]?ETK[c.tip][1]:(isPuan(c)?(c.puan||'Puan')+' (puan, indirim değil)':'Şarta bakın ⚠'))}</b></dd></div><div><dt>Nerede</dt><dd>${kanalTxt(c)}${!inStore(c)?'<br>Mağazada: belli değil':''}</dd></div><div><dt>Tarih</dt><dd>${esc(tr)}</dd></div>${birim(c)?`<div><dt>Birim fiyat</dt><dd><b>${birim(c)}</b>${TWO(c.tip)?' (2 adet alınca)':''}</dd></div>`:''}${dk?'<div><dt>Dikkat</dt><dd>Fiyat mağazaya göre değişebilir</dd></div>':''}<div><dt>Durum</dt><dd>${c.karar==='kesin'?'Kontrol edildi ✓':'Kesin değil ⚠'}</dd></div></dl>
  ${madde(c.kosul,'Kampanya şartları')}
  ${compare(c)}
  <div class="acts"><button class="btn s" data-fav="${esc(c.id)}">${on?'Listede ✓':'+ Listeye ekle'}</button><a class="btn p" href="${esc(c.url)}" target="_blank" rel="noopener">${MK[c.m].ad}'de aç</a></div><button class="kapat-alt" data-close>✕ Kapat, listeye dön</button></div>`;
@@ -625,7 +623,7 @@ document.addEventListener('click',e=>{
  if(t.id==='mkt'){marketSheet();return}
  if(t.id==='pm'){st.mon=new Date(st.mon.getFullYear(),st.mon.getMonth()-1,1);cal()}
  else if(t.id==='nm'){st.mon=new Date(st.mon.getFullYear(),st.mon.getMonth()+1,1);cal()}
- else if(t.id==='bell'){$('ib').innerHTML='<h3 style="margin:0 0 8px;font-size:18px">Bildirimler</h3><p style="font-size:17px;margin:0">Listendeki bir kampanya bitmeden önce ya da yeni broşür çıkınca burada haber vereceğiz. Son güncelleme: '+KTS+'.</p><button class="btn p" data-close style="width:100%;margin-top:14px;min-height:56px;font-size:18px">Tamam</button>';$('info').classList.add('on')}
+ else if(t.id==='bell'){$('ib').innerHTML='<h3 style="margin:0 0 8px;font-size:18px">Bildirimler</h3><p style="font-size:17px;margin:0">Listendeki bir kampanya bitmeden önce ya da yeni broşür çıkınca burada haber vereceğiz. Son kontrol: '+KTS+'.</p><button class="btn p" data-close style="width:100%;margin-top:14px;min-height:56px;font-size:18px">Tamam</button>';$('info').classList.add('on')}
 });
 $('srt').addEventListener('change',e=>{st.sort=e.target.value;st.userSort=true;home()});
 $('hq').addEventListener('input',e=>{st.hq=e.target.value;st.showAll=false;clearTimeout(st.qt);st.qt=setTimeout(home,180)});
@@ -882,6 +880,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 .t.wn{color:var(--wn)!important}
 #v-home .hd,.raf,#need{scroll-margin-top:84px}
 .kat small{font-size:15px}
+</style>
+<style>/* okunurluk 2 (20.12) */
+.mb{font-size:13px!important;padding:2px 7px!important}
+.rc-ph .lb{font-size:13px!important}
+.hero .sl p{font-size:16px!important}
+.t.wn,.t.wn span{color:#8a5200!important}
+.rc-z.acil{background:#c2361a!important}
+.bsl{color:#8a5200;font-weight:800}
 </style>
 </body>
 </html>
