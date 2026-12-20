@@ -394,7 +394,7 @@ nav .bdg[hidden]{display:none}
 
 <script>
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(J=>{
-const D=J.kayitlar, SEEN=J.seen, KT=new Date(J.kontrol);
+const D=J.kayitlar, SEEN=J.seen, KT=new Date(J.guncelleme||J.kontrol),MKK=J.market_kontrol||{};
 const KTS=KT.toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 const MK={sok:{ad:'ŞOK',renk:'#ffd400',yazi:'#13306b',kanal:false},a101:{ad:'A101',renk:'#00a3e0',yazi:'#fff',kanal:true},bim:{ad:'BİM',renk:'#e30613',yazi:'#fff',kanal:false},migros:{ad:'Migros',renk:'#ff7f00',yazi:'#fff',kanal:false},carrefoursa:{ad:'CarrefourSA',renk:'#1e4fa0',yazi:'#fff',kanal:false},tarimkredi:{ad:'Tarım Kredi',kisa:'KOOP',renk:'#2e8b2e',yazi:'#fff',kanal:false},file:{ad:'File',renk:'#7a1f5c',yazi:'#fff',kanal:false}};
 const MKS={...MK,tum:{ad:'Tümü',renk:'#0f5e6b',yazi:'#fff',kanal:false}};
@@ -550,7 +550,7 @@ function home(){header();const d=pd(st.day);const act=mine().filter(c=>onDay(c,d
   l.sort(S[srt]);const lim=st.showAll?l.length:10;
   $('grid').innerHTML=`<div class="grid">${l.slice(0,lim).map(c=>card(c,d)).join('')}</div>`+(l.length>lim?`<button class="more" data-showall="1">Tümünü göster (${l.length})</button>`:'');
  }
- $('foot').textContent='Bilgiler marketlerin kendi sitelerinden · son güncelleme '+KTS;
+ $('foot').textContent='Bilgiler marketlerin kendi sitelerinden · son güncelleme '+KTS+(st.m!=='tum'&&MKK[st.m]?' · '+MK[st.m].ad+' son kontrol '+fmt(pd(MKK[st.m])):'');
  if(!filt)hero();badge()}
 function badge(){const n=fav.size;$('navN').hidden=!n;$('navN').textContent=n}
 function cal(){header();if(!st.mon){st.mon=new Date(start.getFullYear(),start.getMonth(),1);st.sel=key(start)}
@@ -572,7 +572,7 @@ function favList(){badge();
   return `<div class="fv"><div class="fh">${ic}<div><h4>${esc(f.ad)}</h4><p>${esc(f.h||'')}</p></div><button class="rm" data-fvrm="${i}" aria-label="Favoriden çıkar">✕</button></div>`+
   (L.length?L.map((c,j)=>`<button class="fr" data-open="${esc(c.id)}"><span>${mb(c.m)} ${esc(c.h)}${yeni.has(c.id)?'<em>YENİ</em>':''}<small>${esc(c.ad)}</small><small>${birim(c)?'<b style="font-size:14px;color:var(--ink)">'+birim(c)+'</b> · ':''}${cond(c)}${c.bit?' · son gün '+fmt(pd(c.bit)):''}${c.bas&&c.bas>key(today)?' · başlangıç '+fmt(pd(c.bas)):''}</small></span><b>${tl(adet(c))}${j===0&&L.length>1?'<small style="color:#1d6b33">birimi en ucuz</small>':''}</b></button>`).join(''):'<div class="yok">Şu an hiçbir markette kampanyada değil. Kampanyaya girince zil simgesinde haber vereceğiz.</div>')+'</div>'}).join('');
  fvSeen();fvDot()}
-function more(){header();badge();$('kts').textContent=KTS}
+function more(){header();badge();$('kts').innerHTML=esc(KTS)+(Object.keys(MKK).length?'<br>'+Object.entries(MKK).filter(([m])=>MK[m]).map(([m,d])=>MK[m].ad+': '+fmt(pd(d))).join(' · '):'')}
 const CG=[...new Set(D.filter(c=>c.cg&&unit(c)).map(c=>c.cg))].map(g=>[g,new Set(D.filter(c=>c.cg===g&&unit(c)).map(c=>c.m)).size,D.filter(c=>c.cg===g&&unit(c)).length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
 function cmp(){badge();
  $('cgs').innerHTML=CG.slice(0,14).map(([g,mk,n])=>`<button class="chip${st.cg===g?' on':''}" data-cg="${esc(g)}">${esc(g)}${mk>1?' · '+mk+' market':''}</button>`).join('');
