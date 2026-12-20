@@ -379,16 +379,16 @@ nav .bdg[hidden]{display:none}
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(J=>{
 const D=J.kayitlar, SEEN=J.seen, KT=new Date(J.kontrol);
 const KTS=KT.toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-const MK={sok:{ad:'ŞOK',renk:'#ffd400',yazi:'#13306b',kanal:false},a101:{ad:'A101',renk:'#00a3e0',yazi:'#fff',kanal:true},bim:{ad:'BİM',renk:'#e30613',yazi:'#fff',kanal:false},migros:{ad:'Migros',renk:'#ff7f00',yazi:'#fff',kanal:false},carrefoursa:{ad:'CarrefourSA',renk:'#1e4fa0',yazi:'#fff',kanal:false},file:{ad:'File',renk:'#7a1f5c',yazi:'#fff',kanal:false}};
+const MK={sok:{ad:'ŞOK',renk:'#ffd400',yazi:'#13306b',kanal:false},a101:{ad:'A101',renk:'#00a3e0',yazi:'#fff',kanal:true},bim:{ad:'BİM',renk:'#e30613',yazi:'#fff',kanal:false},migros:{ad:'Migros',renk:'#ff7f00',yazi:'#fff',kanal:false},carrefoursa:{ad:'CarrefourSA',renk:'#1e4fa0',yazi:'#fff',kanal:false},tarimkredi:{ad:'Tarım Kredi',kisa:'KOOP',renk:'#2e8b2e',yazi:'#fff',kanal:false},file:{ad:'File',renk:'#7a1f5c',yazi:'#fff',kanal:false}};
 const MKS={...MK,tum:{ad:'Tümü',renk:'#0f5e6b',yazi:'#fff',kanal:false}};
 const NEED=[['deterjan','Çamaşır deterjanı','🧺',c=>c.k==='Çamaşır'&&/deterjan|kapsül/i.test(c.g)],['yumus','Yumuşatıcı','🌸',c=>/yumuşatıcı/i.test(c.g)],['bulasik','Bulaşık','🍽️',c=>c.k==='Bulaşık'],['yuzey','Yüzey & banyo','🧽',c=>c.k==='Yüzey'],['csuyu','Çamaşır suyu','🧴',c=>/çamaşır suyu|leke/i.test(c.g)],['kagit','Kağıt','🧻',c=>c.k==='Kağıt'],['sabun','Sabun','🫧',c=>c.k==='Sabun'],['alet','Aletler','🪣',c=>c.k==='Alet']];
 const KN={magaza:'Mağaza',kapida:'Kapıda',ekstra:'Ekstra',site:'Cepte ŞOK sitesi'};
 const KC={Çamaşır:'#0f5e6b',Bulaşık:'#2f6fd0',Yüzey:'#ff5a3c',Sabun:'#b04a8e',Kağıt:'#8a7a55',Alet:'#6b7280'};
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],GK=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
-const ETK={bedava:['🎁 1+1 BEDAVA','🎁 1 ALANA 1 BEDAVA','g'],kart2al1:['🎁 KARTLA 2 AL 1 ÖDE','💳 KART İLE 2 AL 1 ÖDE','g'],ikinci:['🎁 2. ÜRÜN İNDİRİMLİ','🎁 2. ÜRÜN İNDİRİMLİ','g'],sart10:['🛒 10 TL SEPET','🛒 10 TL VE ÜZERİ SEPETTE','s'],sart50:['🛒 50 TL SEPET','🛒 50 TL VE ÜZERİ SEPETTE','s'],sart100:['🛒 100 TL SEPET','🛒 100 TL VE ÜZERİ SEPETTE','s'],secal:['🛒 50 TL + MONEY','🛒 50 TL SEPET + MONEY ÜYELİĞİ','s'],kart:['💳 KART İLE','💳 MARKET KARTI İLE','u'],money:['💳 MONEY İLE','💳 MONEY ÜYELİĞİ İLE','u'],winpara:['💳 WIN PARA','💳 WIN PARA (PUAN, İNDİRİM DEĞİL)','u'],indirim:['✓ ŞARTSIZ','✓ ŞARTSIZ İNDİRİM','n'],aralik:['✓ ŞARTSIZ','✓ ŞARTSIZ · ARALIK FİYATI','n'],aktuel:['✓ AKTÜEL','✓ AKTÜEL ÜRÜN · ŞARTSIZ','n'],diger:['⚠ ŞARTA BAKIN','⚠ ŞARTA BAKIN','w']};
+const ETK={bedava:['🎁 1+1 BEDAVA','🎁 1 ALANA 1 BEDAVA','g'],kart2al1:['🎁 KARTLA 2 AL 1 ÖDE','💳 KART İLE 2 AL 1 ÖDE','g'],ikinci:['🎁 2. ÜRÜN İNDİRİMLİ','🎁 2. ÜRÜN İNDİRİMLİ','g'],sart10:['🛒 10 TL SEPET','🛒 10 TL VE ÜZERİ SEPETTE','s'],sart50:['🛒 50 TL SEPET','🛒 50 TL VE ÜZERİ SEPETTE','s'],sart100:['🛒 100 TL SEPET','🛒 100 TL VE ÜZERİ SEPETTE','s'],secal:['🛒 50 TL + MONEY','🛒 50 TL SEPET + MONEY ÜYELİĞİ','s'],kart:['💳 KART İLE','💳 MARKET KARTI İLE','u'],money:['💳 MONEY İLE','💳 MONEY ÜYELİĞİ İLE','u'],winpara:['💳 WIN PARA','💳 WIN PARA (PUAN, İNDİRİM DEĞİL)','u'],indirim:['✓ ŞARTSIZ','✓ ŞARTSIZ İNDİRİM','n'],aralik:['✓ ŞARTSIZ','✓ ŞARTSIZ · ARALIK FİYATI','n'],aktuel:['✓ AKTÜEL','✓ AKTÜEL ÜRÜN · ŞARTSIZ','n'],koopfiyat:['🏷️ KAMPANYA LİSTESİNDE','🏷️ KAMPANYA LİSTESİNDE · ESKİ FİYAT BELLİ DEĞİL','x'],diger:['⚠ ŞARTA BAKIN','⚠ ŞARTA BAKIN','w']};
 const etk=(c,uzun)=>{const e=/koli/i.test(c.h||'')?['📦 KOLİ İLE SATILIR','📦 YALNIZ KOLİ İLE SATILIR','w']:isPuan(c)?['💳 '+(c.puan||'PUAN'),'💳 '+(c.puan||'PUAN')+' (puan, indirim değil)','u']:(ETK[c.tip]||['⚠ ŞARTA BAKIN','⚠ ŞARTA BAKIN','w']);return `<span class="lb e${e[2]}">${esc(uzun?e[1]:e[0])}</span>`};
-const TIP={bedava:'1 ALANA 1 BEDAVA',sart50:'50 TL+ ŞARTLI',sart10:'10 TL SEPETTE',sart100:'100 TL+ ŞARTLI',indirim:'İNDİRİM',aralik:'ARALIK FİYATI',winpara:'WIN PARA',puan:'ARTI PARA',aktuel:'AKTÜEL',kart:'KART İLE',kart2al1:'KART İLE 2 AL 1 ÖDE',money:'MONEY İLE',secal:'50 TL + MONEY',ikinci:'2. ÜRÜN İNDİRİMLİ',diger:'KAMPANYA'};
+const TIP={bedava:'1 ALANA 1 BEDAVA',sart50:'50 TL+ ŞARTLI',sart10:'10 TL SEPETTE',sart100:'100 TL+ ŞARTLI',indirim:'İNDİRİM',aralik:'ARALIK FİYATI',winpara:'WIN PARA',puan:'ARTI PARA',aktuel:'AKTÜEL',koopfiyat:'KAMPANYA LİSTESİ',kart:'KART İLE',kart2al1:'KART İLE 2 AL 1 ÖDE',money:'MONEY İLE',secal:'50 TL + MONEY',ikinci:'2. ÜRÜN İNDİRİMLİ',diger:'KAMPANYA'};
 const TWO=t=>t==='bedava'||t==='kart2al1'||t==='ikinci';
 const SARTSIZ=t=>t==='indirim'||t==='aralik'||t==='aktuel';
 const $=i=>document.getElementById(i);
@@ -415,7 +415,7 @@ function unit(c){if(adet(c)==null||!c.cg)return null;const h=c.h.replace(/\s*\(.
 let SC=null;const scl=(cg,k)=>{if(k!=='kg'&&k!=='L')return false;if(!SC){SC={};const t={};D.forEach(x=>{const y=unit(x);if(y&&y.q){const kk=x.cg+'|'+y.k;(t[kk]=t[kk]||[]).push(y.q)}});for(const kk in t){const a=t[kk].sort((p,q)=>p-q);SC[kk]=a[Math.floor(a.length/2)]<1}}return !!SC[cg+'|'+k]};
 const bv=(cg,k,v)=>scl(cg,k)?v/10:v;const bk=(cg,k)=>scl(cg,k)?(k==='kg'?'100 g':'100 ml'):k;const bu=(cg,k,u)=>scl(cg,k)?(k==='kg'?'100 gram':'100 ml'):u;
 const birim=c=>{const u=unit(c);return u?tl(bv(c.cg,u.k,u.v))+'/'+bk(c.cg,u.k):''};
-const cond=c=>/koli/i.test(c.h||'')?'yalnız koli ile':SARTSIZ(c.tip)?'şartsız':({sart50:'50 TL şartlı',sart10:'10 TL şartlı',sart100:'100 TL şartlı',bedava:'2 adet alınca',kart2al1:'kart + 2 adet',kart:'market kartı şartlı',money:'Money üyeliği şartlı',secal:'50 TL sepet + Money şartlı',ikinci:'2 adet alınca',diger:'indirim belli değil ⚠',winpara:'puan, indirim değil',puan:'puan, indirim değil'})[c.tip]||'şartlı ⚠ koşula bakın';
+const cond=c=>/koli/i.test(c.h||'')?'yalnız koli ile':SARTSIZ(c.tip)?'şartsız':({sart50:'50 TL şartlı',sart10:'10 TL şartlı',sart100:'100 TL şartlı',bedava:'2 adet alınca',kart2al1:'kart + 2 adet',kart:'market kartı şartlı',money:'Money üyeliği şartlı',secal:'50 TL sepet + Money şartlı',ikinci:'2 adet alınca',diger:'indirim belli değil ⚠',koopfiyat:'şart görülmedi ⚠',winpara:'puan, indirim değil',puan:'puan, indirim değil'})[c.tip]||'şartlı ⚠ koşula bakın';
 const kanalTxt=c=>(c.kanal&&c.kanal.length?c.kanal.map(k=>k==='site'?(c.m==='sok'?'Cepte ŞOK sitesi':MK[c.m].ad+' sitesi'):KN[k]).join(' · '):'belli değil');
 const inStore=c=>c.kanal.includes('magaza');
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('ft_fav')||'[]'))}catch(e){}
@@ -427,7 +427,7 @@ const st={hq:'',need:'',showAll:false,ch2:'tum',m:(pref.m&&MKS[pref.m])?pref.m:'
 const savePref=()=>{try{localStorage.setItem('ft_pref',JSON.stringify({m:st.m,ch:st.ch}))}catch(e){}};
 const mine=()=>st.m==='tum'?D.filter(c=>st.ch2==='tum'||inStore(c)):D.filter(c=>c.m===st.m&&(!MK[st.m].kanal||c.kanal.includes(st.ch)));
 const lc=x=>String(x||'').toLocaleLowerCase('tr');const fold=x=>lc(x).replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/â/g,'a').replace(/î/g,'i');
-const qOK=c=>{const q=fold(st.hq).trim();if(!q)return true;const t=fold(c.ad+' '+c.h+' '+c.g+' '+(c.cg||'')+' '+MK[c.m].ad+' '+TIP[c.tip]+' '+(ETK[c.tip]?ETK[c.tip][1]:''));return q.split(/\s+/).every(w=>{const mm=Object.keys(MK).find(m=>fold(MK[m].ad)===w);return mm?c.m===mm:t.includes(w)})};
+const qOK=c=>{const q=fold(st.hq).trim();if(!q)return true;const t=fold(c.ad+' '+c.h+' '+c.g+' '+(c.cg||'')+' '+MK[c.m].ad+' '+(MK[c.m].kisa||'')+' '+TIP[c.tip]+' '+(ETK[c.tip]?ETK[c.tip][1]:''));return q.split(/\s+/).every(w=>{const mm=Object.keys(MK).find(m=>fold(MK[m].ad)===w||fold(MK[m].kisa||'-')===w);return mm?c.m===mm:t.includes(w)})};
 const needOK=c=>{if(!st.need)return true;const n=NEED.find(x=>x[0]===st.need);return n?n[3](c):true};
 function onDay(c,d){const k=key(d);
  if(c.bas&&c.bit)return k>=c.bas&&k<=c.bit?'ok':null;
@@ -443,7 +443,7 @@ function time(c,d){const sup=c.karar==='supheli'?' · kesin değil ⚠':'';
  const t='Bitiş belli değil';
  return `<div class="tl"><div class="t ${c.tarih==='celiskili'||sup?'wn':'un'}"><span>${t}${sup}</span><span>${c.tarih==='celiskili'?'!':'?'}</span></div><div class="br"><i style="width:100%;background:var(--line)"></i></div></div>`}
 function priceBox(c){if(c.yeni==null)return`<span class="bx"><small>raf fiyatı sitede yok</small><b>${esc(c.puan||'')}</b></span>`;
- return `<span class="bx">${TWO(c.tip)?`<small>2 al ${tl(c.yeni)} öde</small>`:c.eski?`<s>${tl(c.eski)}</s>`:`<small>${c.tip==='aralik'?'sabit fiyat':c.tip==='aktuel'?'aktüel fiyat':'raf fiyatı'}</small>`}<b>${tl(adet(c))}</b></span>${pct(c)?`<span class="pc2">-%${pct(c)}</span>`:''}`}
+ return `<span class="bx${c.tip==='koopfiyat'?' kf':''}">${TWO(c.tip)?`<small>2 al ${tl(c.yeni)} öde</small>`:c.eski?`<s>${tl(c.eski)}</s>`:`<small>${c.tip==='aralik'?'sabit fiyat':c.tip==='aktuel'?'aktüel fiyat':c.tip==='koopfiyat'?'kampanya listesi fiyatı':'raf fiyatı'}</small>`}<b>${tl(adet(c))}</b></span>${pct(c)?`<span class="pc2">-%${pct(c)}</span>`:''}`}
 function card(c,d){const on=fav.has(c.id),[ti,tc]=trm(c);
  const kn=c.m==='a101'?(st.m==='tum'?' · '+kanalTxt(c):''):!inStore(c)?' · mağazada ⚠':'';
  return `<article class="pc" data-open="${esc(c.id)}" tabindex="0" aria-label="${esc(c.ad)}">
@@ -499,7 +499,7 @@ function home(){header();const d=pd(st.day);const act=mine().filter(c=>onDay(c,d
  $('top').innerHTML=act.filter(c=>pct(c)&&onDay(c,d)).sort((a,b)=>pct(b)-pct(a)||save(b)-save(a)).slice(0,5).map(c=>`<button class="cp" data-open="${esc(c.id)}">${pic(c)}<div><div class="big">-%${pct(c)}</div><div class="t">${st.m==='tum'?mb(c.m)+' ':''}${esc(c.ad)}</div><div class="e">${cond(c)}${c.karar==='supheli'?' · ⚠':''}</div></div></button>`).join('')||'<p style="color:var(--mut);font-size:13px">Bu seçimde indirimli ürün yok.</p>';
  raflar(act,d);
  const types=[...new Set(mine().map(c=>c.tip))];
- $('cats').innerHTML=[['hepsi','Tümü'],...types.map(t=>[t,({bedava:'1 alana 1 bedava',kart2al1:'Kartla 2 al 1 öde',ikinci:'2. ürün indirimli',sart10:'10 TL sepette',sart50:'50 TL sepette',sart100:'100 TL sepette',secal:'50 TL + Money',kart:'Kart ile',money:'Money ile',indirim:'Şartsız indirim',aralik:'Aralık fiyatı',winpara:'WIN Para',puan:'Artı Para',aktuel:'Aktüel',diger:'Diğer'})[t]||t])].map(([v,l])=>`<button class="chip${st.kat===v?' on':''}" data-kat="${v}">${l}</button>`).join('');
+ $('cats').innerHTML=[['hepsi','Tümü'],...types.map(t=>[t,({bedava:'1 alana 1 bedava',kart2al1:'Kartla 2 al 1 öde',ikinci:'2. ürün indirimli',sart10:'10 TL sepette',sart50:'50 TL sepette',sart100:'100 TL sepette',secal:'50 TL + Money',kart:'Kart ile',money:'Money ile',indirim:'Şartsız indirim',aralik:'Aralık fiyatı',winpara:'WIN Para',puan:'Artı Para',aktuel:'Aktüel',koopfiyat:'KOOP kampanya listesi',diger:'Diğer'})[t]||t])].map(([v,l])=>`<button class="chip${st.kat===v?' on':''}" data-kat="${v}">${l}</button>`).join('');
  let l=act.filter(c=>(st.kat==='hepsi'||c.k===st.kat||c.tip===st.kat)&&needOK(c)&&qOK(c));
  l.forEach(c=>c._best=false);
  const R={kesin:0,celiskili:1,yok:2};
@@ -541,7 +541,7 @@ function cmp(){badge();
  const q=fold(st.q.trim());
  let l=D.filter(c=>unit(c)&&(!st.onlyStore||inStore(c)));
  if(st.cg)l=l.filter(c=>c.cg===st.cg);
- if(q)l=l.filter(c=>{const t=fold(c.ad+' '+c.g+' '+c.cg+' '+MK[c.m].ad);return q.split(/\s+/).every(w=>{const mm=Object.keys(MK).find(m=>fold(MK[m].ad)===w);return mm?c.m===mm:t.includes(w)})});
+ if(q)l=l.filter(c=>{const t=fold(c.ad+' '+c.g+' '+c.cg+' '+MK[c.m].ad+' '+(MK[c.m].kisa||''));return q.split(/\s+/).every(w=>{const mm=Object.keys(MK).find(m=>fold(MK[m].ad)===w||fold(MK[m].kisa||'-')===w);return mm?c.m===mm:t.includes(w)})});
  if(!st.cg&&!q){$('cres').innerHTML='<div class="empty">Bir ürün, marka ya da tür yaz; veya yukarıdan bir tür seç.<br>Örnek: "sıvı deterjan", "Perwoll", "Finish".</div>';return}
  const groups={};l.forEach(c=>{const u=unit(c);const k=c.cg+'|'+u.k;(groups[k]=groups[k]||[]).push(c)});
  const keys=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
@@ -582,7 +582,7 @@ const gT=c=>String(c.g||'').replace(/\s*\([^)]*(⚠|doğrulan|kıyas|varsayım|h
 const madde=(t,b)=>{t=(t||'').replace(/\s*\(Kaynak metni aynen\.?\)\s*/g,' ').trim();if(!t)return'';const p=parca(t);if(!p.length)return'';return `<details class="mad"><summary>${b} <span>(${p.length})</span></summary><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`};
 function openSheet(id){const c=byId(id);if(!c)return;const on=fav.has(c.id);
  const tr=c.bas&&c.bit?`${fmt(pd(c.bas))} – ${fmt(pd(c.bit))}`:[c.bas&&pd(c.bas)>today?'Başlangıç: '+fmt(pd(c.bas)):'',c.bit?'Bitiş: '+fmt(pd(c.bit)):(c.tip==='aktuel'?'Stok bitene kadar':'Bitiş: belli değil')].filter(Boolean).join(' · ');
- const dk=/(mağaza|konum|bölge|lokasyon)[^.]{0,60}(değiş|farklı)/i.test((c.nt||'')+' '+(c.kosul||''));
+ const dk=c.tip==='koopfiyat'||(/(mağaza|konum|bölge|lokasyon)[^.]{0,60}(değiş|farklı)/i.test((c.nt||'')+' '+(c.kosul||'')));
  $('sb').innerHTML=`<div class="sbar"><button class="sbk" data-close aria-label="Geri">‹ Geri</button><div class="grab"></div><button class="sx" data-close aria-label="Kapat">✕ Kapat</button></div><div class="sh">${c.img?`<button class="bigi" data-zoom aria-label="Görseli büyüt">${pic(c)}${etk(c,1)}<span class="zm">Büyüt</span></button>`:''}
  <h3>${esc(c.ad)}</h3><div class="s2">${mb(c.m)} ${esc(hT(c))} · ${esc(gT(c))}</div>
  <div class="pt" style="margin-top:10px">${priceBox(c)}</div>
@@ -593,7 +593,7 @@ function openSheet(id){const c=byId(id);if(!c)return;const on=fav.has(c.id);
  if(openSheet.last!==c.id){$('sb').scrollTop=0;openSheet.last=c.id}$('sheet').classList.add('on');document.body.style.overflow='hidden'}
 function close(){openSheet.last=null;document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));document.body.style.overflow=''}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
-function marketSheet(){const cnt=k=>D.filter(c=>c.m===k).length;$('ib').innerHTML='<h3 style="margin:0 0 12px;font-size:18px">Market seç</h3>'+`<button class="msel${st.m==='tum'?' on':''}" data-mk="tum"><b style="background:#0f5e6b;color:#fff">★</b><span>Tümü<small>${D.length} kampanya · tüm marketler bir arada</small></span>${st.m==='tum'?'✓':''}</button>`+Object.entries(MK).map(([k,m])=>cnt(k)?`<button class="msel${st.m===k?' on':''}" data-mk="${k}"><b style="background:${m.renk};color:${m.yazi}">${m.ad.slice(0,4)}</b><span>${m.ad}<small>${cnt(k)} kampanya${k==='a101'?' · Mağaza / Kapıda / Ekstra ayrı':''}</small></span>${st.m===k?'✓':''}</button>`:`<div class="msel off"><b>${m.ad.slice(0,3)}</b><span>${m.ad}<small>${k==='file'?'resmî sitede kampanya yayınlamıyor':'taranıyor · denetimden geçince eklenecek'}</small></span></div>`).join('');$('info').classList.add('on')}
+function marketSheet(){const cnt=k=>D.filter(c=>c.m===k).length;$('ib').innerHTML='<h3 style="margin:0 0 12px;font-size:18px">Market seç</h3>'+`<button class="msel${st.m==='tum'?' on':''}" data-mk="tum"><b style="background:#0f5e6b;color:#fff">★</b><span>Tümü<small>${D.length} kampanya · tüm marketler bir arada</small></span>${st.m==='tum'?'✓':''}</button>`+Object.entries(MK).map(([k,m])=>cnt(k)?`<button class="msel${st.m===k?' on':''}" data-mk="${k}"><b style="background:${m.renk};color:${m.yazi}">${m.kisa||m.ad.slice(0,4)}</b><span>${m.ad}<small>${cnt(k)} kampanya${k==='a101'?' · Mağaza / Kapıda / Ekstra ayrı':''}</small></span>${st.m===k?'✓':''}</button>`:`<div class="msel off"><b>${m.ad.slice(0,3)}</b><span>${m.ad}<small>${k==='file'?'resmî sitede kampanya yayınlamıyor':'taranıyor · denetimden geçince eklenecek'}</small></span></div>`).join('');$('info').classList.add('on')}
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-brm],[data-br],[data-vclose],[data-vprev],[data-vnext],[data-vz],[data-need],[data-clear],[data-showall],[data-all],[data-ch2],[data-fav],[data-zoom],[data-zclose],[data-close],[data-open],[data-v],[data-day],[data-kat],[data-go],[data-cal],[data-mk],[data-ch],[data-cg],button,a');if(!t)return;
  if(t.dataset.brm){brM=t.dataset.brm;br();return}
@@ -903,6 +903,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 .mycard .go{grid-row:auto !important;grid-column:auto !important;flex:none !important;padding:10px 12px}
 @media (max-width:400px){html.yz-cb .mycard small{display:none!important}html.yz-cb .logo{font-size:0!important;gap:0!important}html.yz-cb .logo i{margin:0!important}}
 .hero .sl p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important}.hero .sl p .ps{display:block;line-height:1.3;margin:2px 0;white-space:normal;overflow:visible}.hero .sl p .nw{white-space:nowrap}
+.lb.ex{max-width:calc(100% - 40px);white-space:normal;line-height:1.15;color:#fff;font-size:12px;font-weight:800;letter-spacing:.2px;padding:6px 10px 6px 9px;border-radius:0 0 12px 0;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2}.lb.ex{background:#5b6670}
+.bx.kf{background:#5b6670!important}
 </style>
 </body>
 </html>
