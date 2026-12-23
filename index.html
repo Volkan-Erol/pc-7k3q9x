@@ -501,7 +501,7 @@ function card(c,d){const on=fav.has(c.id),[ti,tc]=trm(c);
 function slides(){if(st.m==='tum'){const o=[st.m,st.ch,st.kat];const out=[];for(const m of ['sok','a101']){st.m=m;st.ch='magaza';out.push(...slides0().slice(0,2))}[st.m,st.ch,st.kat]=o;return out}if(!MK[st.m]||!mine().length)return[];return slides0()}
 function slides0(){const L=mine();return slides0r().filter(x=>!x.img||L.some(c=>c.id===x.img))}
 function slides0r(){const L=mine();const n=t=>L.filter(c=>c.tip===t).length;
- if(st.m==='sok')return[{t:'1 Alana<br>1 Bedava',p:`Perwoll sıvı deterjan 2,7 L · 2 al 449 TL öde · 19 Aralık'tan itibaren`,img:'s1592',bg:'#dcf0f1',st:'1+1',go:'bedava'},{t:'Aralık<br>fiyatları',p:`1–31 Aralık · ${n('aralik')} ürün · Şartsız, mağazada`,img:'s819805',bg:'#fff1cc',st:'31 Ara',go:'aralik'},{t:'Kasa arkası<br>fırsatları',p:`50 TL ve üzeri alışverişte · ${n('sart50')} ürün`,img:'k8',bg:'#ffe6de',st:'50 TL+',go:'sart50'}];
+ if(st.m==='sok')return[{t:'1 Alana<br>1 Bedava',p:`Familia Natural tuvalet kağıdı 16'lı · 2 al 278 TL öde · 14 Ekim'den itibaren`,img:'s556785',bg:'#dcf0f1',st:'1+1',go:'bedava'},{t:'Aralık<br>fiyatları',p:`1–31 Aralık · ${n('aralik')} ürün · Şartsız, mağazada`,img:'s819805',bg:'#fff1cc',st:'31 Ara',go:'aralik'},{t:'Kasa arkası<br>fırsatları',p:`50 TL ve üzeri alışverişte · ${n('sart50')} ürün`,img:'k8',bg:'#ffe6de',st:'50 TL+',go:'sart50'}];
  const s=[];const ky=L.filter(c=>['a1','a2','a3'].includes(c.id));
  if(ky.length)s.push({t:'Haftanın<br>Yıldızları',p:'19–25 Aralık · her üründen en fazla 2 adet',img:'a1',bg:'#dcf0f1',st:'25 Ara',go:'indirim'});
  if(n('sart10'))s.push({t:'10 TL<br>sepette',p:`10 TL ve üzeri alışverişte · ${n('sart10')} ürün`,img:L.find(c=>c.tip==='sart10').id,bg:'#ffe6de',st:'10 TL+',go:'sart10'});
