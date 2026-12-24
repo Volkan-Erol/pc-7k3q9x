@@ -475,6 +475,7 @@ const needOK=c=>{if(!st.need)return true;const n=NEED.find(x=>x[0]===st.need);re
 function onDay(c,d){const k=key(d);
  if(c.bas&&c.bit)return k>=c.bas&&k<=c.bit?'ok':null;
  if(c.bas)return k>=c.bas?'ok':null;
+ if(c.bit)return k>=SEEN&&k<=c.bit?'?':null;
  return k>=SEEN?'?':null}
 const trm=c=>c.tarih==='kesin'&&c.bas?['✓','var(--ok)']:c.tarih==='celiskili'?['!','var(--wn)']:['?','var(--un)'];
 function time(c,d){const sup=c.karar==='supheli'?' · kesin değil ⚠':'';
@@ -482,6 +483,8 @@ function time(c,d){const sup=c.karar==='supheli'?' · kesin değil ⚠':'';
  if(c.bas&&c.bit){const L=Math.round((pd(c.bit)-d)/864e5),tot=(pd(c.bit)-pd(c.bas))/864e5+1,gone=(d-pd(c.bas))/864e5+1;
   const txt=L<=0?'Bugün son gün':L===1?'Yarın son gün':`${L} gün kaldı`;
   return `<div class="tl"><div class="t ok"><span>${txt}${L>1?' · son gün '+pd(c.bit).getDate()+' '+AY[pd(c.bit).getMonth()].slice(0,3):''}${sup}</span><span>✓</span></div><div class="br"><i style="width:${Math.min(100,gone/tot*100)}%;background:${L<=1?'var(--c)':'var(--ok)'}"></i></div></div>`}
+ if(!c.bas&&c.bit){const L=Math.round((pd(c.bit)-d)/864e5);const txt=L<=0?'Bugün son gün':L===1?'Yarın son gün':`${L} gün kaldı · son gün ${pd(c.bit).getDate()} ${AY[pd(c.bit).getMonth()].slice(0,3)}`;
+ return `<div class="tl"><div class="t un"><span>${txt} · başlangıç belli değil${sup}</span><span>?</span></div><div class="br"><i style="width:100%;background:var(--line)"></i></div></div>`}
  if(c.bas)return `<div class="tl"><div class="t un"><span>Bitiş belli değil${sup}</span><span>?</span></div><div class="br"><i style="width:100%;background:var(--line)"></i></div></div>`;
  const t='Bitiş belli değil';
  return `<div class="tl"><div class="t ${c.tarih==='celiskili'||sup?'wn':'un'}"><span>${t}${sup}</span><span>${c.tarih==='celiskili'?'!':'?'}</span></div><div class="br"><i style="width:100%;background:var(--line)"></i></div></div>`}
